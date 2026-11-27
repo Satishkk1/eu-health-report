@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The European Health Space: A Data Report</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#16202e;--mut:#5b6678;--line:#dde2ea;--a:#1f4fa3;--b:#e08a1e;--c:#2a9d8f;--d:#c2415b;--e:#7a5cc2;--g:#8a94a6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--card:#18202b;--ink:#e8edf4;--mut:#9aa6b8;--line:#2b3646;--a:#6b98ea;--b:#f0a649;--c:#4cc2b2;--d:#ef7791;--e:#a68ee8;--g:#7c8799}}
+:root[data-theme="dark"]{--bg:#0f141b;--card:#18202b;--ink:#e8edf4;--mut:#9aa6b8;--line:#2b3646;--a:#6b98ea;--b:#f0a649;--c:#4cc2b2;--d:#ef7791;--e:#a68ee8;--g:#7c8799}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:920px;margin:0 auto;padding:24px 18px 60px}
+h1,h2,h3,.k,.tag,table,figcaption,.src{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1{font-size:2rem;line-height:1.2;margin:.2em 0}
+h2{font-size:1.35rem;margin:2.2em 0 .4em;padding-top:.6em;border-top:2px solid var(--line)}
+.tag{color:var(--a);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.lead{color:var(--mut);font-size:1.05rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi b{display:block;font:700 1.6rem -apple-system,"Segoe UI",Roboto,sans-serif;color:var(--a)}
+.kpi span{font:.8rem -apple-system,"Segoe UI",Roboto,sans-serif;color:var(--mut)}
+figure{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+figure .cv{position:relative;height:300px}
+figcaption{font-size:.82rem;color:var(--mut);margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}h1{font-size:1.6rem}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;gap:6px;overflow-x:auto;background:var(--bg);padding:10px 0;margin-top:10px;border-bottom:1px solid var(--line)}.tabs button{font:600 .85rem -apple-system,"Segoe UI",Roboto,sans-serif;white-space:nowrap;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}.tabs button.on{background:var(--a);border-color:var(--a);color:#fff}.tab{display:none}.tab.on{display:block}.tab>h2:first-child{border-top:0;margin-top:.8em}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+select{font:inherit;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}.ctl{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}.ctl label{display:block;font:.8rem -apple-system,"Segoe UI",Roboto,sans-serif;color:var(--mut);margin-bottom:4px}#ck{font:.9rem/1.5 -apple-system,"Segoe UI",Roboto,sans-serif}.note{border-left:4px solid var(--b);background:var(--card);padding:10px 14px;border-radius:0 8px 8px 0;font-size:.92rem}
+.src{font-size:.82rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<div class="tag">Research report · November 2026</div>
+<h1>The European Health Space: Population, Ageing, Health Systems and the Data Layer</h1>
+<p class="lead">An EU-focused, data-led view of who lives in Europe, how long and how healthily they live, how care is organised and paid for, and how the European Health Data Space (EHDS) is changing the plumbing.</p>
+
+<div class="kpis">
+<div class="kpi"><b>450.6M</b><span>EU population, 1 Jan 2025</span></div>
+<div class="kpi"><b>44.9 yrs</b><span>EU median age (43.3 men, 46.5 women)</span></div>
+<div class="kpi"><b>22%</b><span>aged 65+ (≈99M people)</span></div>
+<div class="kpi"><b>81.4 / 63.3</b><span>life expectancy / healthy life years</span></div>
+<div class="kpi"><b>80.6%</b><span>of health spend from public or compulsory schemes</span></div>
+</div>
+
+<nav class="tabs" id="tabs"><button data-t="summary">Summary</button><button data-t="population">Population</button><button data-t="ages">Age &amp; generations</button><button data-t="gender">Gender</button><button data-t="indicators">Health indicators</button><button data-t="delivery">Delivery systems</button><button data-t="financing">Financing &amp; insurance</button><button data-t="ehds">EHDS</button><button data-t="countries">Country explorer</button><button data-t="implications">Implications</button><button data-t="sources">Sources</button></nav>
+<section class="tab" id="t-summary"><h2>Executive summary</h2>
+<p>Europe is getting older in every Member State. The EU grew from about 355 million people in 1960 to about 450 million today, but the baseline projection has it peaking soon and slipping to about 416 million by 2100, with people aged 80+ reaching around 15% of the population. Migration changes the size of the population, not the direction of ageing.</p>
+<p>Longer lives are not the same as healthier lives: the average EU resident can expect about 18 years with activity limitations. Women live longer than men but spend a larger share of those years in poorer health. Health systems remain overwhelmingly publicly financed, voluntary private insurance is small on average (a few percent) but decisive in a handful of countries, and out-of-pocket payments still exceed 30% of spending in four Member States. The EHDS Regulation, in force since 26 March 2025, is the main structural reform of the data layer.</p>
+
+</section>
+<section class="tab" id="t-population"><h2>1. Population pattern</h2>
+<figure><div class="cv"><canvas id="c1"></canvas></div>
+<figcaption>EU population (millions): 1960 and 2100 as given in the data.europa.eu ageing data story (Eurostat historical and baseline projections); 2025 from Eurostat. Eurostat’s own EUROPOP2023 baseline puts 2100 at 419.5M (peak of 453.3M around 2026), slightly above the data story’s ≈416M.</figcaption></figure>
+<figure><div class="cv"><canvas id="c8"></canvas></div><figcaption>Ageing in one picture: EU in 2025 vs 2100 baseline projection (Eurostat EUROPOP2023, Statistics Explained). Shares and dependency in %, median age in years.</figcaption></figure>
+<p>Ageing is also regional. Old-age dependency (people 65+ per 100 aged 20–64) is highest in rural, sparsely populated regions such as central France, eastern Germany, northern Portugal, central Greece and eastern Finland, where it reaches about 70. Capital regions are far younger, for example Copenhagen at 17.8. Across the EU, the national old-age dependency ratio (65+ per 15–64) rose from 33.9% to 34.5% in a single year, 2024 to 2025, leaving just over three working-age people per person aged 65+.</p>
+
+</section>
+<section class="tab" id="t-ages"><h2>2. Age distribution and generations</h2>
+<div class="grid2">
+<figure><div class="cv"><canvas id="c2"></canvas></div><figcaption>Broad age groups, EU, 1 Jan 2025 (Eurostat demo_pjanind).</figcaption></figure>
+<figure><div class="cv"><canvas id="c3"></canvas></div><figcaption>Indicative generation sizes (millions), EU, ages as of 2025. <b>Estimate:</b> see note below.</figcaption></figure>
+</div>
+<div class="note"><b>How the generation chart was built.</b> Eurostat does not publish “generations”, so this chart groups five-year age cohorts into conventional birth-year bands (Pew-style: Gen Alpha 2013+, Gen Z 1997–2012, Millennials 1981–1996, Gen X 1965–1980, Baby Boomers 1946–1964, Silent 1945 and earlier). The cohort sizes are my approximations, calibrated so that they match Eurostat’s published anchors (14.4% aged 0–14, 63.6% aged 15–64, 22% aged 65+, 6% aged 80+, 450.6M total). I tried to pull the exact five-year cohorts from Eurostat table <i>demo_pjangroup</i>, but the Eurostat data browser renders in the reader’s browser and could not be read by my tools, so the bars remain estimates (about ±3M each). Anchors re-checked against Eurostat: 99M aged 65+ (22.0%), 6.2% aged 80+, 14.4% aged 0–14. To make the chart exact, export <i>demo_pjangroup</i> (EU27, 2025, total) as CSV and I will recompute every bar.</div>
+<p>The picture: Gen X, Baby Boomers and Millennials are each roughly a fifth of the population, and Gen X and Boomers together (about 198M) are more than the 130M or so who are Gen Z or younger. The Boomer cohort is moving through age 65–79 and will push the 80+ share up fastest over the next two decades, while the youngest cohorts shrink: the share of under-19s fell in every EU country over the last 20 years (Ireland highest at 25%, Malta lowest at 16%). Italy has the lowest child share (12%) and highest 80+ share (almost 8%).</p>
+
+</section>
+<section class="tab" id="t-gender"><h2>3. Gender</h2>
+<figure><div class="cv"><canvas id="c4"></canvas></div>
+<figcaption>EU averages by sex. Life expectancy at birth and healthy life years from the data.europa.eu data story; median age from Eurostat (1 Jan 2025).</figcaption></figure>
+<p>Women live about 5.3 years longer than men (84.0 vs 78.7) in every Member State, yet healthy life years are almost identical (63.3 vs 62.8). In other words, women’s extra years are mostly years with activity limitations, and in several Member States women have fewer healthy years than men. OECD data point the same way: life expectancy at 65 now exceeds 20 years, but over half of those years are impaired by chronic illness or disability.</p>
+
+</section>
+<section class="tab" id="t-indicators"><h2>4. Core health indicators</h2>
+<figure><div class="cv"><canvas id="c5"></canvas></div>
+<figcaption>Life expectancy at birth: EU average vs the extremes (Spain highest, Latvia lowest), and the EU healthy-life-years benchmark.</figcaption></figure>
+<table><thead><tr><th>Indicator</th><th>Value</th><th>Source</th></tr></thead><tbody>
+<tr><td>Life expectancy at birth, EU</td><td>81.4–81.5 years (2023 data); 0.2 above pre-pandemic</td><td>data.europa.eu; OECD</td></tr>
+<tr><td>Gap: life expectancy minus healthy life years</td><td>≈18 years EU; ≈7 (Bulgaria) to ≈26 (Denmark)</td><td>data.europa.eu</td></tr>
+<tr><td>Health spending, share of GDP</td><td>10.4% in 2022 (10.9% in 2021)</td><td>OECD</td></tr>
+<tr><td>Cardiovascular mortality</td><td>Up to 7× higher in some Central and Eastern European countries than in Western Europe</td><td>OECD</td></tr>
+<tr><td>Air pollution (PM2.5)</td><td>&gt;253,000 deaths in 2021, highest in Central and Eastern Europe</td><td>OECD</td></tr>
+<tr><td>NCDs, WHO European Region</td><td>1.8M avoidable deaths and about US$514bn cost a year</td><td>WHO/Europe</td></tr>
+<tr><td>WHO verdict (European Health Report 2024)</td><td>Progress “stagnating” or reversing in places; vaccination gaps and measles/pertussis resurgence; maternal mortality flat since 2015</td><td>WHO/Europe via Euronews</td></tr>
+<tr><td>Quality of care link</td><td>Each extra national patient-safety/quality action plan or policy ≈ +0.57 years healthy life expectancy</td><td>WHO/Europe</td></tr>
+</tbody></table>
+
+</section>
+<section class="tab" id="t-delivery"><h2>5. Healthcare delivery systems across the EU</h2>
+<p>This section is background knowledge rather than a number from the four named sources; the financing figures in section 6 show how the models play out in practice.</p>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Funding logic</th><th>Typical examples</th><th>Observable effect</th></tr></thead><tbody>
+<tr><td>National health service (Beveridge-type)</td><td>General taxation; the state owns or contracts providers; GP gatekeeping common</td><td>Sweden, Denmark, Finland, Spain, Italy, Portugal, Ireland</td><td>Sweden has the highest public share in the EU (86.1%); Italy’s public share is lower (73.1%) after years of slow funding</td></tr>
+<tr><td>Social health insurance (Bismarck-type)</td><td>Payroll-linked compulsory contributions to insurance funds; mixed public and private providers</td><td>Germany, France, Netherlands, Belgium, Austria</td><td>Broad choice of provider; France keeps out-of-pocket low (&lt;10%) through a layered complementary system</td></tr>
+<tr><td>Mixed or transitional</td><td>Social insurance plus heavy household payments</td><td>Bulgaria, Greece, Latvia, Lithuania and others</td><td>Out-of-pocket above 30% of spending; access depends on ability to pay</td></tr>
+</tbody></table></div>
+<p>Regional disparities show up in delivery: cancer incidence is higher in northern and western Europe but mortality is falling there, whereas eastern Europe has lower incidence but higher mortality (WHO/Europe). Delivery pressure will concentrate where ageing is fastest and rural: sparse regions with old-age dependency near 70.</p>
+
+</section>
+<section class="tab" id="t-financing"><h2>6. Financing and the role of private insurance</h2>
+<div class="grid2">
+<figure><div class="cv"><canvas id="c6"></canvas></div><figcaption>EU average financing mix. Public/compulsory 80.6% (2023); out-of-pocket 14.3% (2022); “VHI and other” is the remainder (≈5%).</figcaption></figure>
+<figure><div class="cv"><canvas id="c7"></canvas></div><figcaption>Voluntary health insurance share of health spending. Slovenia, Ireland, Portugal: 2023 (Eurostat); Czechia: 2022; EU average ≈3% (OECD, 2022).</figcaption></figure>
+</div>
+<p><b>Takeaways.</b> Compulsory and government schemes carry roughly four-fifths of spending, so private insurance is a supplement, not the backbone. It matters most in Slovenia (13.3%), Ireland (10.6%) and Portugal (8.2%), and is negligible in Czechia (0.1%), where five EU countries fund under 1% this way. France is the instructive hybrid: in 2024, government and social insurance covered 79.4% of core medical spending, complementary insurers 12.8% and households only 7.8%, so private cover there lowers out-of-pocket exposure rather than replacing the public system. Slovenia abolished complementary VHI in 2024, so its 2023 share is a historical peak. Out-of-pocket payments average 14–15% but exceed 30% in Lithuania, Latvia, Bulgaria and Greece, and fall below 10% in Croatia, France and Luxembourg. Voluntary insurance spending was growing about 5–6% a year in recent OECD data, faster than out-of-pocket (1.3%), a sign of rising demand for elective, privately financed care.</p>
+
+</section>
+<section class="tab" id="t-ehds"><h2>7. The European Health Data Space</h2>
+<p>The EHDS is the first common European data space to emerge from the EU data strategy. Political agreement came on 24 April 2024 and the Regulation entered into force on 26 March 2025. It separates two uses of data:</p>
+<div class="scroll"><table><thead><tr><th>Pillar</th><th>What it does</th><th>Status</th></tr></thead><tbody>
+<tr><td>Primary use: MyHealth@EU</td><td>Cross-border ePrescription and eDispensation so citizens can collect medication in any Member State; continuity of care when travelling; individuals get access to and control over their own health data</td><td>Rolling out progressively; the Regulation’s main obligations phase in from about 2029</td></tr>
+<tr><td>Secondary use: HealthData@EU</td><td>Lets researchers, innovators and regulators pool anonymised or authorised data under strict access control</td><td>Pilot launched with 17 partners (data access bodies, infrastructures, EU agencies)</td></tr>
+<tr><td>Open data layer</td><td>Anonymised, aggregated data (for example Eurostat health statistics) freely reusable; personal records stay restricted to authorised users</td><td>Already live and widely used</td></tr>
+</tbody></table></div>
+<p>Why it matters for the ageing agenda: an older, more mobile, multi-morbid population generates more records across more providers and borders. The EHDS aims to make that history portable and, with consent, available to clinicians and research.</p>
+
+</section>
+<section class="tab" id="t-countries"><h2>8. Country explorer</h2>
+<p>Pick a country to see how it compares with the EU, and pick a metric to rank all 27 Member States (the selected country is highlighted).</p>
+<div class="ctl"><div><label for="sc">Country</label><select id="sc"></select></div><div><label for="sm">Ranking metric</label><select id="sm"></select></div></div>
+<div id="ck" class="note"></div>
+<div class="grid2">
+<figure><div class="cv"><canvas id="k1"></canvas></div><figcaption>Age structure vs EU (% of population, 1 Jan 2024; Eurostat demo_pjanind).</figcaption></figure>
+<figure><div class="cv"><canvas id="k2"></canvas></div><figcaption>Life expectancy at birth, 2023 (Eurostat), vs EU (total 81.5 OECD; women 84.0 and men 78.7 from the data story).</figcaption></figure>
+</div>
+<figure><div class="cv" style="height:380px"><canvas id="k3"></canvas></div><figcaption id="k3c"></figcaption></figure>
+<p class="src">Country data: age shares are 1 January 2024 (Eurostat via the Hungarian Statistical Office); old-age dependency is 1 January 2025 (Eurostat tps00198); life expectancy is 2023 (Eurostat). Health-financing facts appear only where I could retrieve a comparable Eurostat figure (2022–2024); a full country-by-country financing series was not available to my tools.</p>
+
+</section>
+<section class="tab" id="t-implications"><h2>9. Implications</h2>
+<p><b>Demand:</b> more people aged 80+, with high chronic-disease burden, shifts spending toward long-term and community care. <b>Equity:</b> the 18-year gap between life expectancy and healthy life years, and regional differences of up to sevenfold in cardiovascular mortality, are the clearest targets. <b>Financing:</b> as old-age dependency rises, public schemes face a narrower contributor base, which tends to raise pressure for private top-ups in countries with low public shares. <b>Data:</b> EHDS compliance and data quality will determine whether the promised portability materialises.</p>
+
+</section>
+<section class="tab" id="t-sources"><h2>Sources and caveats</h2>
+<p class="src">Provided sources used: (1) data.europa.eu, “An ageing Europe: what the data tells us” (19 March 2026); (2) data.europa.eu, “Pioneering the EU’s sector-specific data spaces: the European Health Data Space”; (3) WHO/Europe, European Health Report 2024 (ref. WHO/EURO:2025-10668-50440-76183), catalogue page only. <b>Not accessible:</b> source (4), the IRIS item, could not be opened, and the full WHO PDF blocked automated access, so WHO figures come from WHO/Europe news releases and press coverage. Supplementary: Eurostat Statistics Explained (population structure, health expenditure) and Eurostat Demography of Europe 2026; OECD/European Observatory, Health at a Glance: Europe 2024; DREES (France, 2024); Eurostat country tables as republished by the Hungarian Statistical Office (age shares), GermanPedia (old-age dependency, life expectancy by sex) and Euronews (out-of-pocket shares). Years differ across indicators (2021–2025) and are flagged where shown. The generation chart and the delivery-model table are the author’s synthesis, not official statistics.</p>
+</section>
+</main>
+<script>
+const cs=getComputedStyle(document.documentElement),v=n=>cs.getPropertyValue(n).trim();
+Chart.defaults.color=v('--mut');Chart.defaults.borderColor=v('--line');Chart.defaults.font.family='-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+const o=(x={})=>Object.assign({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}},x);
+const A=v('--a'),B=v('--b'),C=v('--c'),D=v('--d'),E=v('--e'),G=v('--g');
+const ys=t=>({y:{title:{display:!!t,text:t},beginAtZero:true}});
+new Chart('c1',{type:'bar',data:{labels:['1960','2025','2100 (baseline)'],datasets:[{data:[355,450.6,416],backgroundColor:[G,A,B]}]},options:o({scales:ys('Millions')})});
+new Chart('c2',{type:'doughnut',data:{labels:['0–14 (14.4%)','15–64 (63.6%)','65+ (22.0%)'],datasets:[{data:[14.4,63.6,22.0],backgroundColor:[C,A,B],borderWidth:0}]},options:o({plugins:{legend:{display:true,position:'bottom'}}})});
+new Chart('c3',{type:'bar',data:{labels:['Gen Alpha (0–12)','Gen Z (13–28)','Millennials (29–44)','Gen X (45–60)','Boomers (61–79)','Silent (80+)'],datasets:[{data:[55.7,74.8,95.3,101.2,96.6,27],backgroundColor:[C,E,A,G,B,D]}]},options:o({indexAxis:'y',scales:{x:{beginAtZero:true,title:{display:true,text:'Millions (estimate)'}}}})});
+new Chart('c4',{type:'bar',data:{labels:['Median age','Life expectancy','Healthy life years'],datasets:[{label:'Women',data:[46.5,84.0,63.3],backgroundColor:D},{label:'Men',data:[43.3,78.7,62.8],backgroundColor:A}]},options:o({plugins:{legend:{display:true}},scales:ys('Years')})});
+new Chart('c5',{type:'bar',data:{labels:['Latvia (lowest)','EU average','Spain (highest)','EU healthy life years'],datasets:[{data:[74.5,81.4,85,63.3],backgroundColor:[D,A,C,G]}]},options:o({scales:{y:{min:50,title:{display:true,text:'Years'}}}})});
+new Chart('c6',{type:'doughnut',data:{labels:['Government and compulsory schemes','Out-of-pocket','VHI and other'],datasets:[{data:[80.6,14.3,5.1],backgroundColor:[A,B,C],borderWidth:0}]},options:o({plugins:{legend:{display:true,position:'bottom'}}})});
+new Chart('c7',{type:'bar',data:{labels:['Slovenia','Ireland','Portugal','EU avg','Czechia'],datasets:[{data:[13.3,10.6,8.2,3,0.1],backgroundColor:[C,C,C,A,G]}]},options:o({scales:ys('% of health spending')})});
+new Chart('c8',{type:'bar',data:{labels:['65+ share (%)','80+ share (%)','Old-age dependency (%)','Median age (yrs)'],datasets:[{label:'2025',data:[22.0,6.2,34.5,44.9],backgroundColor:A},{label:'2100 baseline',data:[32.5,15.3,59.7,50.2],backgroundColor:B}]},options:o({plugins:{legend:{display:true}},scales:ys('')})});
+/* Country explorer. [name,0-14,15-64,65+,OADR2025,LE,LEmen,LEwomen] */
+const CD=[['Austria',14.4,65.8,19.8,30.9,81.9,79.5,84.2],['Belgium',16.3,63.8,19.9,31.8,82.5,80.4,84.5],['Bulgaria',14.1,62.1,23.8,38.7,75.8,72.0,79.7],['Croatia',14.0,62.9,23.0,37.0,78.6,75.5,81.8],['Cyprus',15.3,67.0,17.7,27.4,82.9,80.9,84.9],['Czechia',15.9,63.6,20.5,32.4,79.9,76.9,82.9],['Denmark',15.7,63.6,20.7,32.8,81.8,79.9,83.7],['Estonia',16.0,63.5,20.5,32.9,79.1,74.5,83.3],['Finland',14.9,61.8,23.4,38.1,81.6,79.0,84.3],['France',17.0,61.6,21.4,35.5,83.0,80.1,85.7],['Germany',13.9,63.6,22.4,35.9,81.1,78.7,83.5],['Greece',13.1,63.6,23.3,37.4,81.8,79.2,84.4],['Hungary',14.5,64.9,20.7,32.2,76.7,73.4,79.9],['Ireland',18.9,65.6,15.5,23.8,82.9,81.1,84.6],['Italy',12.2,63.5,24.3,39.0,83.5,81.4,85.4],['Latvia',15.6,63.0,21.3,34.7,75.6,70.5,80.6],['Lithuania',14.7,65.1,20.2,32.1,77.6,72.9,81.9],['Luxembourg',15.7,69.2,15.0,22.0,83.4,81.7,85.0],['Malta',12.3,69.3,18.4,26.6,83.4,81.6,85.2],['Netherlands',15.1,64.4,20.5,32.4,81.9,80.4,83.4],['Poland',15.1,64.4,20.5,32.7,78.4,74.6,82.1],['Portugal',12.8,63.1,24.1,38.6,82.5,79.5,85.3],['Romania',15.9,64.1,20.0,31.6,76.4,72.6,80.4],['Slovakia',16.0,65.7,18.4,28.7,78.2,74.9,81.5],['Slovenia',14.7,63.5,21.8,34.9,82.0,79.1,84.9],['Spain',13.2,66.4,20.4,31.2,84.0,81.3,86.7],['Sweden',17.1,62.3,20.6,33.4,83.4,81.7,85.0]];
+const EU={a:[14.6,63.8,21.6],oadr:34.5,le:[81.5,78.7,84.0]};
+const FIN={Bulgaria:'Out-of-pocket 35.5% of health spending (2024 or nearest).',Latvia:'Out-of-pocket 35.1%.',Greece:'Out-of-pocket 34.3%, highest share of any EU country by some measures.',Lithuania:'Out-of-pocket 31.4%.',Luxembourg:'Out-of-pocket 8.5%, the lowest in the EU.',France:'Out-of-pocket about 9%; complementary insurers fund 12.8% of core medical spending (DREES, 2024); health spending 11.5% of GDP (2023).',Croatia:'Out-of-pocket 9.4%.',Ireland:'Out-of-pocket 10.6%; voluntary insurance 10.6% of spending (2023).',Germany:'Out-of-pocket 10.7%; health spending 11.7% of GDP, the EU’s highest (2023).',Slovenia:'Voluntary insurance 13.3% of spending in 2023, the EU’s highest (complementary VHI was abolished in 2024).',Portugal:'Voluntary insurance 8.2% of spending (2023).',Czechia:'Voluntary insurance only 0.1% of spending (2022).',Austria:'Health spending 11.2% of GDP (2023).',Sweden:'Health spending 11.2% of GDP; public share 86.1%, the EU’s highest (2023).',Italy:'Public share of health spending 73.1% (2023), well below the EU average of about 81%.'};
+const M=[['65+ share of population (%)',3],['0–14 share of population (%)',1],['Old-age dependency ratio (65+ per 100 aged 15–64, 2025)',4],['Life expectancy, total (years)',5],['Life expectancy, men (years)',6],['Life expectancy, women (years)',7],['Gender gap in life expectancy (years)',8]];
+const sc=document.getElementById('sc'),sm=document.getElementById('sm');
+CD.forEach((r,i)=>sc.add(new Option(r[0],i)));sc.value=CD.findIndex(r=>r[0]==='Italy');
+M.forEach((m,i)=>sm.add(new Option(m[0],i)));
+const val=(r,c)=>c===8?+(r[7]-r[6]).toFixed(1):r[c===3?3:c===1?1:c];
+const k1=new Chart('k1',{type:'bar',data:{labels:['0–14','15–64','65+'],datasets:[{label:'',data:[],backgroundColor:A},{label:'EU',data:EU.a,backgroundColor:G}]},options:o({plugins:{legend:{display:true}},scales:ys('% of population')})});
+const k2=new Chart('k2',{type:'bar',data:{labels:['Total','Men','Women'],datasets:[{label:'',data:[],backgroundColor:C},{label:'EU',data:EU.le,backgroundColor:G}]},options:o({plugins:{legend:{display:true}},scales:{y:{min:65,title:{display:true,text:'Years'}}}})});
+const k3=new Chart('k3',{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:[]}]},options:o({indexAxis:'y',scales:{x:{beginAtZero:false}}})});
+function upd(){const r=CD[+sc.value],m=M[+sm.value],c=m[1];
+k1.data.datasets[0].label=r[0];k1.data.datasets[0].data=[r[1],r[2],r[3]];k1.update();
+k2.data.datasets[0].label=r[0];k2.data.datasets[0].data=[r[5],r[6],r[7]];k2.update();
+const s=CD.map(x=>[x[0],val(x,c)]).sort((a,b)=>b[1]-a[1]);
+k3.data.labels=s.map(x=>x[0]);k3.data.datasets[0].data=s.map(x=>x[1]);k3.data.datasets[0].backgroundColor=s.map(x=>x[0]===r[0]?B:A);k3.update();
+document.getElementById('k3c').textContent='Ranking: '+m[0]+'. '+r[0]+' ranks '+(s.findIndex(x=>x[0]===r[0])+1)+' of 27 (1 = highest).';
+document.getElementById('ck').innerHTML='<b>'+r[0]+'</b>: '+r[3]+'% aged 65+ (EU 21.6%), old-age dependency '+r[4]+' (EU 34.5), life expectancy '+r[5]+' years (men '+r[6]+', women '+r[7]+'; gap '+(r[7]-r[6]).toFixed(1)+').<br>'+(FIN[r[0]]||'No comparable health-financing figure retrieved for this country in this edition.');}
+sc.onchange=sm.onchange=upd;upd();
+
+const T=[...document.querySelectorAll('.tab')],TB=[...document.querySelectorAll('#tabs button')];
+function showTab(id){if(!T.some(t=>t.id==='t-'+id))id='summary';T.forEach(t=>t.classList.toggle('on',t.id==='t-'+id));TB.forEach(b=>b.classList.toggle('on',b.dataset.t===id));Object.values(Chart.instances).forEach(c=>c.resize());const b=TB.find(x=>x.dataset.t===id);if(b)b.scrollIntoView({inline:'center',block:'nearest'});}
+TB.forEach(b=>b.onclick=()=>{try{history.replaceState(null,'','#'+b.dataset.t)}catch(e){location.hash=b.dataset.t}showTab(b.dataset.t);window.scrollTo({top:document.getElementById('tabs').offsetTop-8,behavior:'smooth'})});
+window.addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
+showTab(location.hash.slice(1));
+</script>
+</body>
+</html>
